@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#315c4b">
+  <title>漢字読み方トレーニング</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <div class="brand-mark" aria-hidden="true">漢</div>
+      <div>
+        <p class="eyebrow">KANJI READING PRACTICE</p>
+        <h1>漢字読み方トレーニング</h1>
+      </div>
+    </header>
+
+    <section class="summary" aria-label="学習状況">
+      <div class="summary-item">
+        <span class="summary-label">今回のセット</span>
+        <strong id="set-label">読み込み中…</strong>
+      </div>
+      <div class="summary-item">
+        <span class="summary-label">全体の進捗</span>
+        <strong id="overall-progress">—</strong>
+      </div>
+    </section>
+
+    <section id="loading" class="message-card">問題データを読み込んでいます。</section>
+    <section id="error" class="message-card error" hidden></section>
+
+    <section id="quiz" hidden>
+      <div class="progress-line">
+        <div class="progress-track"><div id="set-progress-bar" class="progress-fill"></div></div>
+        <span id="question-count">1 / 10問</span>
+      </div>
+
+      <article class="question-card">
+        <p class="question-kicker">この漢字の読み方は？</p>
+        <div id="kanji" class="kanji">漢字</div>
+        <div id="reading-area" class="reading-area" aria-live="polite">
+          <span id="reading" class="reading"></span>
+        </div>
+        <button id="reveal-button" class="button button-primary">答えを見る</button>
+      </article>
+
+      <section id="self-check" class="self-check" hidden>
+        <p>読み方はわかりましたか？</p>
+        <div class="choice-row">
+          <button id="known-button" class="button button-known">わかった</button>
+          <button id="unknown-button" class="button button-unknown">わからなかった</button>
+        </div>
+      </section>
+    </section>
+
+    <section id="result" class="result-card" hidden aria-live="polite">
+      <p class="result-kicker" id="result-kicker">セット終了</p>
+      <h2 id="result-title">お疲れさまでした！</h2>
+      <div class="result-percent"><span id="result-percent">0</span><small>%</small></div>
+      <p id="result-detail" class="result-detail"></p>
+      <div class="result-stats">
+        <div><strong id="known-count">0</strong><span>わかった</span></div>
+        <div><strong id="unknown-count">0</strong><span>わからなかった</span></div>
+      </div>
+      <div class="overall-result">
+        <span>全体の正解率（自己評価）</span>
+        <strong id="total-percent">0%</strong>
+      </div>
+      <button id="next-button" class="button button-primary" hidden>次の10問へ</button>
+      <button id="restart-button" class="button button-secondary">最初からやり直す</button>
+    </section>
+
+    <footer>答えを見てから、自分で「わかった」「わからなかった」を選びましょう。</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
